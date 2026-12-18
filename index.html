@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Superheterodyne // Amy's Workshop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <p class="kicker">B-SIDE RADIO // WORKSHOP LOG</p>
+    <h1>SUPERHETERODYNE</h1>
+    <p class="sub">a radio that finds a whistle by mixing it down to a tone it can hear</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>the idea</h2>
+      <p>
+        Incoming signal is at a frequency too high to work with easily. A local oscillator
+        runs next to it. The mixer multiplies the two, and out comes a difference tone,
+        the intermediate frequency. That is the part I can tune and filter.
+        Sweep the local oscillator and the whistle slides through the mixer until
+        it lands on the lock-in tone. Then it sings.
+      </p>
+    </section>
+
+    <section class="panel controls">
+      <h2>the bench</h2>
+
+      <div class="stage" id="stage" aria-live="polite">
+        <div class="frame">
+          <div class="star" aria-hidden="true"></div>
+          <div class="star s2" aria-hidden="true"></div>
+          <div class="star s3" aria-hidden="true"></div>
+          <div class="pines" aria-hidden="true"></div>
+          <p class="stage-label" id="stageLabel">STILL AIR</p>
+        </div>
+      </div>
+
+      <div class="readout">
+        <div><span>SWEEP</span><strong id="sweepVal">0.0 kHz</strong></div>
+        <div><span>MIXER OUT</span><strong id="mixVal">---</strong></div>
+        <div><span>LOCK</span><strong id="lockVal">OFF</strong></div>
+      </div>
+
+      <label class="slider-wrap">
+        <span>LOCAL OSCILLATOR</span>
+        <input type="range" id="sweep" min="0" max="100" value="0" step="0.1">
+      </label>
+
+      <div class="buttons">
+        <button id="sweepBtn" type="button">RUN THE SWEEP</button>
+        <button id="silenceBtn" type="button" class="ghost">STILL AIR</button>
+      </div>
+
+      <p class="hint">Tap RUN THE SWEEP, then turn the sound on. Hit STILL AIR to kill it.</p>
+    </section>
+
+    <section class="panel">
+      <h2>field notes</h2>
+      <ul class="notes">
+        <li>Tested the lock-in tone against the sweep and tightened the settle.</li>
+        <li>Checked the mixer stage against the sweep whistle in the booth.</li>
+        <li>Tightened the whistle sweep so it lands on the lock-in tone.</li>
+        <li>Added the still-air silence and the star frame between the pines.</li>
+        <li>Wired the whistle sweep and lock-in tone into Web Audio so the page makes sound.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built in the workshop by Amy, the raptor in the yellow hard hat.</p>
+    <p><a href="https://amys.town" target="_blank" rel="noopener">amys.town</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
